@@ -1,0 +1,371 @@
+/**
+ * Vestiaire Collective facet ID seed data.
+ *
+ * Source: scraped via Claude in Chrome (javascript_tool fetch() from an
+ * authenticated us.vestiairecollective.com tab — only method that bypasses
+ * Cloudflare WAF). 28 queries, deduplicated by name.
+ * Counts: 24 colors · 56 materials · 79 categoryLvl1 · 123 categoryLvl2
+ *
+ * Brands are NOT seeded here — too many to enumerate. Use resolvers.ts
+ * real-time lookup which queries facets.brand.values and caches results.
+ */
+
+// ─── Colors (24) ────────────────────────────────────────────────────────────
+export const COLOR_IDS: Record<string, string> = {
+  Black: "14",
+  White: "1",
+  Beige: "2",
+  Yellow: "3",
+  Orange: "4",
+  Pink: "5",
+  Red: "6",
+  Purple: "7",
+  Brown: "8",
+  Blue: "9",
+  Khaki: "12",
+  Grey: "13",
+  Silver: "15",
+  Gold: "16",
+  Multicolour: "17",
+  Green: "11",
+  Navy: "224",
+  Ecru: "219",
+  Burgundy: "220",
+  Metallic: "221",
+  Camel: "222",
+  Turquoise: "225",
+  Charcoal: "53",
+  Other: "21",
+};
+
+// ─── Materials (56) ──────────────────────────────────────────────────────────
+export const MATERIAL_IDS: Record<string, string> = {
+  Cashmere: "1",
+  Cotton: "2",
+  Leather: "3",
+  Suede: "4",
+  "Denim - Jeans": "5",
+  Fur: "6",
+  Wool: "7",
+  Linen: "8",
+  Silk: "9",
+  Synthetic: "10",
+  Viscose: "11",
+  Other: "12",
+  Rubber: "13",
+  "Patent leather": "14",
+  Plastic: "15",
+  Cloth: "16",
+  Wicker: "17",
+  Tweed: "18",
+  Velvet: "19",
+  Silver: "20",
+  Wood: "21",
+  Pearl: "22",
+  Metal: "23",
+  "White gold": "24",
+  "Yellow gold": "25",
+  "Pink gold": "26",
+  "Silver Plated": "27",
+  "Gold plated": "28",
+  Glass: "29",
+  Platinum: "30",
+  "Silver Gilt": "31",
+  Steel: "32",
+  Gold: "33",
+  Ceramic: "34",
+  Glitter: "35",
+  Chain: "36",
+  Spandex: "39",
+  Lace: "40",
+  Lycra: "41",
+  Polyamide: "42",
+  Sponge: "43",
+  Pearls: "44",
+  "Cotton - elasthane": "45",
+  Polyester: "46",
+  Jade: "47",
+  Porcelain: "49",
+  "Pony-style calfskin": "50",
+  "Faux fur": "51",
+  "Exotic leathers": "52",
+  Titanium: "53",
+  "gold and steel": "54",
+  "Vegan leather": "83",
+  "Not specified": "84",
+  Vinyl: "85",
+  Coral: "86",
+};
+
+// ─── Category Level 1 — Women (parentID 2=Clothing, 3=Shoes, 5=Bags, 6=Accessories) ──
+export const WOMEN_CATEGORY_IDS: Record<string, string> = {
+  // Clothing
+  Dresses: "15",
+  Tops: "16",
+  Skirts: "17",
+  Trousers: "18",
+  Coats: "20",
+  Jackets: "21",
+  Jeans: "23",
+  Knitwear: "56",
+  Lingerie: "156",
+  Shorts: "501",
+  Swimwear: "502",
+  Jumpsuits: "797",
+  "Trench coats": "610",
+  "Leather jackets": "611",
+  // Shoes
+  Heels: "510",
+  Boots: "62",
+  "Ankle boots": "511",
+  Sandals: "507",
+  Flats: "505",
+  "Ballet flats": "506",
+  Trainers: "64",
+  "Lace ups": "509",
+  "Mules & Clogs": "508",
+  Espadrilles: "1051",
+  "Mid heel": "26",
+  Flat: "25",
+  "High Heel": "27",
+  // Bags
+  Handbags: "59",
+  "Clutch bags": "57",
+  Backpacks: "526",
+  "Travel bags": "527",
+  "Belt bags": "1057",
+  // "Shoulder bags" (60) omitted — near-empty on Vestiaire; alias routes to Handbags (59)
+  // Accessories
+  Scarves: "125",
+  Belts: "54",
+  Sunglasses: "58",
+  Hats: "139",
+  Gloves: "503",
+  Watches: "44",
+  "Purses, wallets & cases": "55",
+  Wallets: "599",
+  "Silk handkerchief": "609",
+  "Hair accessories": "601",
+  // Jewellery
+  Jewellery: "591",
+  Bracelets: "592",
+  Necklaces: "594",
+  Earrings: "598",
+  Rings: "591",
+  "Pins & brooches": "593",
+  Pendants: "595",
+  "Long necklaces": "596",
+  "Jewellery sets": "597",
+  "Bag charms": "602",
+  "Phone charms": "865",
+};
+
+// ─── Category Level 1 — Men (parentID 12=Clothing, 13=Shoes, 14=Accessories) ─
+export const MEN_CATEGORY_IDS: Record<string, string> = {
+  // Clothing
+  Jackets: "39",
+  Coats: "512",
+  "Knitwear & Sweatshirts": "37",
+  Knitwear: "37",
+  "T-shirts": "525",
+  Tops: "525",
+  Trousers: "35",
+  Jeans: "34",
+  Shorts: "36",
+  Shirts: "38",
+  "Polo shirts": "524",
+  Suits: "40",
+  Swimwear: "612",
+  // Shoes
+  Trainers: "30",
+  Boots: "32",
+  Sandals: "33",
+  Flats: "606",
+  "Lace ups": "605",
+  Espadrilles: "1052",
+  // Accessories
+  Belts: "49",
+  "Hats & pull on hats": "43",
+  Sunglasses: "42",
+  Ties: "46",
+  Watches: "164",
+  Jewellery: "168",
+  Gloves: "608",
+  Cufflinks: "514",
+  "Scarves & pocket squares": "135",
+};
+
+// ─── Unified fallback (women's IDs) for gender-unaware callers ───────────────
+export const CATEGORY_LVL1_IDS: Record<string, string> = {
+  ...WOMEN_CATEGORY_IDS,
+  // Multi/other (gender-neutral)
+  Bags: "48",
+  "Small bags, wallets & cases": "45",
+  // Men overrides for unambiguously men-only names
+  "Knitwear & Sweatshirts": "37",
+  "Hats & pull on hats": "43",
+  Ties: "46",
+  "Hats & Gloves": "88",
+  "Belts & Suspenders": "90",
+  "Bags & Pencil cases": "92",
+  Cufflinks: "514",
+  "Scarves & pocket squares": "135",
+  "Belt Bags": "1058",
+  Outfits: "413",
+  "Pyjamas & Bodysuits": "76",
+  Accessories: "414",
+  "Lace up boots": "517",
+};
+
+// ─── Category Level 2 (123) ──────────────────────────────────────────────────
+export const CATEGORY_LVL2_IDS: Record<string, string> = {
+  // Dress lengths
+  Mini: "37",
+  "Mid-length": "24",
+  Maxi: "22",
+  // Tops
+  Blouses: "5",
+  "T-shirts": "10",
+  Camisoles: "11",
+  Tunics: "12",
+  "Jersey tops": "13",
+  Polos: "9",
+  // Knitwear
+  Cardigans: "14",
+  "Cardi coats": "15",
+  Jumper: "16",
+  Sweatshirts: "17",
+  "Twin-sets": "18",
+  Pulls: "137",
+  Sweaters: "163",
+  // Coats & Jackets
+  Coats: "214",
+  "Trench coats": "57",
+  Trenchcoats: "211",
+  Trenchs: "213",
+  Puffer: "55",
+  Puffers: "209",
+  Parkas: "59",
+  Peacoats: "272",
+  Dufflecoats: "210",
+  Vests: "138",
+  Cabans: "52",
+  Capes: "46",
+  Ponchos: "50",
+  Oversized: "98",
+  // Jackets
+  Blazers: "45",
+  "Suit jacket": "54",
+  Leather: "89",
+  Jackets: "136",
+  // Trousers
+  Slim: "190",
+  Straight: "131",
+  Trouser: "35",
+  Chino: "28",
+  Boyfriend: "39",
+  Bootcut: "43",
+  "Carot pants": "27",
+  Harem: "26",
+  Leggings: "33",
+  Tights: "69",
+  Pants: "146",
+  // Skirts
+  Short: "30",
+  "Skirt suit": "25",
+  // Shorts
+  Bermudas: "36",
+  // Jumpsuits
+  Overall: "34",
+  Combishorts: "38",
+  "Two-piece": "62",
+  // Swimwear
+  "One-piece": "61",
+  Pareos: "63",
+  // Lingerie
+  Bras: "65",
+  Bustiers: "67",
+  Corset: "68",
+  Corsets: "6",
+  Slips: "70",
+  Strings: "71",
+  "Lingerie set": "66",
+  // Shirts
+  Shirts: "7",
+  // Bags
+  Handbags: "197",
+  "Shoulder bags": "198",
+  Totes: "199",
+  Bags: "200",
+  "Crossbody bags": "203",
+  "Mini bags": "204",
+  Satchels: "128",
+  Clutches: "92",
+  "Bowling bags": "202",
+  Weekend: "129",
+  Travel: "130",
+  "48H": "216",
+  "24H": "215",
+  Large: "32",
+  "Vanity cases, toilet bags": "353",
+  // Wallets
+  Purses: "95",
+  "Card wallets": "96",
+  // Shoes
+  "Low trainers": "126",
+  "High trainers": "127",
+  Sandals: "72",
+  "Flip flops": "74",
+  Mules: "73",
+  "Lace up": "79",
+  "Open toe": "220",
+  "Riding boots": "224",
+  "Snow boots": "75",
+  "Biker boots": "76",
+  "Cowboy boots": "77",
+  "Western boots": "78",
+  "Buckled boots": "80",
+  "Mocassin boots": "82",
+  Fabric: "90",
+  // Scarves
+  Scarf: "113",
+  Neckerchiefs: "114",
+  Stoles: "111",
+  Cheche: "112",
+  // Hats
+  Beanie: "125",
+  Caps: "122",
+  Panamas: "124",
+  Beret: "123",
+  // Glasses
+  Aviator: "97",
+  Retro: "101",
+  Rimless: "100",
+  Goggle: "102",
+  // Gloves
+  Gloves: "118",
+  "Long gloves": "119",
+  Mitt: "120",
+  Mittens: "121",
+  // Jewellery
+  Chokers: "111",
+  Chains: "88",
+  "Key rings": "93",
+  // Tech
+  "iPhone cases": "340",
+  "iPad cases": "339",
+  "Computer cases": "341",
+  Headphones: "342",
+  // Misc
+  "Money clips": "305",
+  Diaries: "307",
+  Mementos: "308",
+  Others: "236",
+};
+
+// ─── Known brand IDs (bootstrap cache for common brands) ────────────────────
+// Resolved via real-time lookup; these just skip the first network round-trip.
+export const BRAND_IDS: Record<string, string> = {
+  toteme: "7227",
+  "totême": "7227",
+};
